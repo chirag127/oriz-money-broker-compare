@@ -2,7 +2,7 @@
 // Reads result.brokers[] from both files, dedupes by normalized broker name,
 // derives per-broker boolean flags used by the UI filters, and preserves the
 // verified flag + source_url. Does NOT fabricate any fee.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, renameSync, rmSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -34,9 +34,9 @@ function isZero(v) {
   if (!v) return false
   const s = String(v).toLowerCase()
   if (/not found|unverified|could not/.test(s)) return false
-  // must start with a zero token
-  return /^(₹\s*0|rs\.?\s*0|zero|free|nil|0\b|0\.0)/i.test(s.trim()) ||
-    /^(₹\s*0|rs\.?\s*0)\b/.test(s.trim())
+  // Read the whole leading amount: 0.20% and ₹0.50 are positive fees.
+  const amount = /^(?:₹\s*|rs\.?\s*)?(\d+(?:\.\d+)?)(?=$|\s|%|[+,/])/i.exec(s.trim())
+  return amount ? Number(amount[1]) === 0 : /^(?:zero|free|nil)\b/i.test(s.trim())
 }
 
 /** true if the string looks like "not found" / unverified for this field. */
@@ -63,11 +63,9 @@ for (const src of SOURCES) {
   let raw
   try {
     raw = readFileSync(src, 'utf8')
-  } catch {
-    // Source is a local research artifact absent on CI / other machines.
-    // Skip it; the committed data/brokers.json is the source of truth there.
-    console.log(`source not present, skipping regen from: ${src}`)
-    continue
+  } catch (error) {
+    // An explicitly configured set must be complete before replacing existing data.
+    throw new Error('Could not read a configured broker source; existing data was not changed', { cause: error })
   }
   const j = JSON.parse(raw)
   const list = j?.result?.brokers ?? j?.brokers ?? []
@@ -124,7 +122,14 @@ const out = {
 }
 
 mkdirSync(resolve(root, 'data'), { recursive: true })
-writeFileSync(resolve(root, 'data/brokers.json'), JSON.stringify(out, null, 2) + '\n')
+const staging = mkdtempSync(resolve(root, 'data/.brokers-'))
+try {
+  const temporary = resolve(staging, 'brokers.json')
+  writeFileSync(temporary, JSON.stringify(out, null, 2) + '\n', { flag: 'wx' })
+  renameSync(temporary, resolve(root, 'data/brokers.json'))
+} finally {
+  rmSync(staging, { recursive: true, force: true })
+}
 console.log(`Wrote ${brokers.length} brokers → data/brokers.json`)
 const unver = brokers.filter((b) => b.verified !== 'official').map((b) => b.broker)
 console.log('Fully-unverified brokers:', unver.length ? unver.join(', ') : '(none)')

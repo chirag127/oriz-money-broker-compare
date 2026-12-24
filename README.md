@@ -57,8 +57,10 @@ flowchart LR
 
 ## Repo structure
 
+The app files below live in `site/`; the workflow lives at the repository root.
+
 ```
-oriz-broker-compare/
+site/
 ├─ data/brokers.json         # THE data — 30 brokers, verified, sourced (source of truth on CI)
 ├─ scripts/build-data.mjs    # regen from local research artifacts; no-ops without them (keeps committed JSON)
 ├─ src/
@@ -67,20 +69,22 @@ oriz-broker-compare/
 │  ├─ layouts/Layout.astro
 │  ├─ lib/types.ts           # Broker / BrokerData interfaces
 │  └─ styles/                # theme.css + home.css (this site's own identity)
-├─ astro.config.mjs          # site: broker-compare.oriz.in, react + sitemap
-└─ .github/workflows/deploy.yml    # build + deploy to CF Pages on data/** or src/** change
+└─ astro.config.mjs          # site: broker-compare.oriz.in, react + sitemap
 ```
 
 ## Quick start
 
 ```bash
-npm install
-npm run dev        # local dev at http://localhost:4321
-npm run build      # npm run data (no-op without research sources) + astro build → dist/
-npm run preview    # serve the built dist/
+cd site
+pnpm install
+pnpm run dev        # local dev at http://localhost:4321
+pnpm run build      # data generation + astro build → dist/ inside site/
+pnpm run preview    # serve the built dist/
 ```
 
-Deploy is automatic: pushing changes to `data/**` or `src/**` triggers `.github/workflows/deploy.yml`, which builds and deploys `dist/` to the Cloudflare Pages project `oriz-broker-compare`.
+With no `BROKER_SOURCES` configured, data generation retains the committed snapshot; it does not verify or refresh rates.
+
+The existing deployment workflow watches `site/**` and `.github/workflows/deploy.yml` and builds `site/dist/`. Building locally does not deploy anything.
 
 ### Configuration
 
@@ -95,9 +99,11 @@ No app secrets — the site is fully static and public.
 
 The numbers are time-sensitive; brokers revise pricing often. To refresh:
 
-1. Re-run the broker charge research (fan-out), producing the two verified source outputs.
-2. `npm run data` — merges, dedupes, derives the UI flags, prints the count + the unverified list.
-3. Review the console output, commit `data/brokers.json`. The push to `data/**` redeploys.
+1. Prepare reviewed public broker research outputs; never use private account or customer data.
+2. From `site/`, set `BROKER_SOURCES` to the source file paths, separated by `;` on Windows or `:` on other platforms, then run `pnpm run data`. It merges, dedupes, derives the UI flags, and prints the count and unverified list.
+3. Review `site/data/brokers.json` and the console output. Every explicitly configured source must be readable; a missing source fails without replacing the existing snapshot. The replacement is staged locally so a failed write preserves the previous JSON. This does not make publication or external effects atomic.
+
+No source paths are configured by default. Keep local research paths and private settings out of tracked files; Git ignore rules do not control filesystem backup or browser-script cloud sync.
 
 ## Related
 

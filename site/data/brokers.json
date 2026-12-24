@@ -164,7 +164,7 @@
       "verified": "official",
       "flags": {
         "zero_amc": false,
-        "zero_delivery": true,
+        "zero_delivery": false,
         "amc_unverified": true,
         "delivery_unverified": false,
         "mtf_unverified": false
@@ -415,7 +415,7 @@
       "verified": "official",
       "flags": {
         "zero_amc": false,
-        "zero_delivery": true,
+        "zero_delivery": false,
         "amc_unverified": false,
         "delivery_unverified": false,
         "mtf_unverified": true
@@ -443,7 +443,7 @@
       "verified": "official",
       "flags": {
         "zero_amc": true,
-        "zero_delivery": true,
+        "zero_delivery": false,
         "amc_unverified": false,
         "delivery_unverified": false,
         "mtf_unverified": true
@@ -471,7 +471,7 @@
       "verified": "official",
       "flags": {
         "zero_amc": false,
-        "zero_delivery": true,
+        "zero_delivery": false,
         "amc_unverified": true,
         "delivery_unverified": false,
         "mtf_unverified": true
@@ -527,7 +527,7 @@
       "verified": "official",
       "flags": {
         "zero_amc": false,
-        "zero_delivery": true,
+        "zero_delivery": false,
         "amc_unverified": true,
         "delivery_unverified": false,
         "mtf_unverified": false
@@ -695,7 +695,7 @@
       "verified": "official",
       "flags": {
         "zero_amc": true,
-        "zero_delivery": true,
+        "zero_delivery": false,
         "amc_unverified": false,
         "delivery_unverified": false,
         "mtf_unverified": false
@@ -779,7 +779,7 @@
       "verified": "official",
       "flags": {
         "zero_amc": false,
-        "zero_delivery": true,
+        "zero_delivery": false,
         "amc_unverified": true,
         "delivery_unverified": false,
         "mtf_unverified": true

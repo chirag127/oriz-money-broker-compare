@@ -1,6 +1,5 @@
 ---
 import BrokerTable from '../components/BrokerTable.tsx'
-import PageSidebar from '../components/PageSidebar.astro'
 import Layout from '../layouts/Layout.astro'
 import brokerData from '../../data/brokers.json'
 
@@ -15,10 +14,8 @@ const toc = [
 const card = 'block h-full rounded-lg border bg-card p-4'
 ---
 
-<Layout>
-  <div class="flex w-full flex-col lg:flex-row lg:gap-8">
-    <PageSidebar toc={toc} />
-    <article class="min-w-0 flex-1">
+<Layout toc={toc}>
+    <article class="oriz-reading min-w-0">
       <div class="space-y-2">
         <p class="text-sm text-muted-foreground">{data.brokers.length} brokers, updated {data.generated}</p>
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Every Indian broker’s real charges, compared</h1>
@@ -99,5 +96,4 @@ const card = 'block h-full rounded-lg border bg-card p-4'
 
       <p class="mt-10 text-sm text-muted-foreground">General information, not investment advice.</p>
     </article>
-  </div>
 </Layout>

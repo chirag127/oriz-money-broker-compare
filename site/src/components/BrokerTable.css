@@ -1,17 +1,6 @@
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .bt {
   margin-top: 1.5rem;
+  min-width: 0;
 }
 
 /* ---------- controls ---------- */
@@ -21,18 +10,18 @@
   gap: 0.75rem;
   align-items: center;
   padding: 0.9rem;
-  background: var(--bc-surface);
-  border: 1px solid var(--bc-border);
-  border-radius: var(--bc-radius);
-  box-shadow: var(--bc-shadow-sm);
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.bt-controls > * {
+  max-width: 100%;
 }
 
 .bt-search {
+  display: block;
   flex: 1 1 16rem;
-  min-width: 12rem;
+  min-width: 0;
 }
 .bt-toggles {
   display: flex;
@@ -41,88 +30,88 @@
 }
 .bt-count {
   margin: 0.9rem 0.2rem 0.5rem;
-  color: var(--bc-muted);
+  color: var(--muted-foreground);
   font-size: 0.9rem;
 }
-.bt-count b { color: var(--bc-fg); }
+.bt-count b { color: var(--foreground); }
 /* ---------- table ---------- */
 .bt-tablewrap {
+  max-width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--bc-border);
-  border-radius: var(--bc-radius);
-  background: var(--bc-surface);
-  box-shadow: var(--bc-shadow-sm);
-  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
 }
 .bt-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.875rem;
   min-width: 62rem;
+  font-variant-numeric: tabular-nums;
 }
 .bt-table thead th {
   text-align: left;
   vertical-align: bottom;
   padding: 0.7rem 0.8rem;
-  color: var(--bc-muted);
+  color: var(--muted-foreground);
   font-weight: 700;
   font-size: 0.72rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  border-bottom: 2px solid var(--bc-border-strong);
-  background: var(--bc-surface-2);
-  position: sticky;
-  top: 0;
+  border-bottom: 2px solid var(--border);
+  background: var(--muted);
   white-space: nowrap;
 }
 .bt-table tbody th,
 .bt-table tbody td {
   padding: 0.65rem 0.8rem;
-  border-bottom: 1px solid var(--bc-border);
+  border-bottom: 1px solid var(--border);
   vertical-align: top;
   text-align: left;
 }
-.row:hover td, .row:hover th { background: color-mix(in srgb, var(--bc-accent) 6%, transparent); }
-.row.is-open td, .row.is-open th { background: var(--bc-accent-soft); }
+.row:hover td, .row:hover th { background: var(--muted); }
+.row.is-open td, .row.is-open th { background: var(--secondary); }
 
 .c-broker { min-width: 11rem; }
 .bname {
   display: block;
   font-weight: 700;
-  color: var(--bc-fg);
+  color: var(--foreground);
   font-size: 0.95rem;
   margin-bottom: 0.2rem;
 }
 
-.fee { color: var(--bc-fg); }
+.fee { color: var(--foreground); overflow-wrap: anywhere; }
 .fee--missing {
-  color: var(--bc-warn);
+  color: var(--muted-foreground);
   font-style: italic;
   font-size: 0.82rem;
 }
-td.zero .fee { color: var(--bc-free); font-weight: 700; }
-td.zero { background: color-mix(in srgb, var(--bc-free) 6%, transparent); }
+td.zero .fee { font-weight: 700; }
+td.zero { background: var(--muted); }
 
 .mtf-pct {
   display: inline-block;
   font-family: var(--font-mono);
   font-weight: 600;
   font-size: 0.82rem;
-  color: var(--bc-gold);
-  background: var(--bc-gold-soft);
-  border-radius: 5px;
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  border-radius: var(--radius-sm);
   padding: 0.05rem 0.35rem;
   margin-right: 0.4rem;
 }
 
 .c-toggle { text-align: right; }
-.bt-empty { text-align: center; color: var(--bc-muted); padding: 2rem !important; }
+.bt-empty { text-align: center; color: var(--muted-foreground); padding: 2rem !important; }
 
 /* ---------- expanded detail ---------- */
-.detail-row td { background: var(--bc-surface-2) !important; padding: 0 !important; }
+.detail-row td { background: var(--muted) !important; padding: 0 !important; }
 .detail {
   padding: 1.1rem 1.1rem 1.3rem;
-  border-left: 3px solid var(--bc-accent);
+  border-left: 3px solid var(--primary);
+  overflow-wrap: anywhere;
 }
 .detail-head {
   display: flex;
@@ -134,7 +123,7 @@ td.zero { background: color-mix(in srgb, var(--bc-free) 6%, transparent); }
 .detail-head h3 { font-size: 1.1rem; }
 .detail-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 0.75rem 1.4rem;
   margin: 0;
 }
@@ -143,30 +132,29 @@ td.zero { background: color-mix(in srgb, var(--bc-free) 6%, transparent); }
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--bc-muted);
+  color: var(--muted-foreground);
   margin-bottom: 0.15rem;
 }
 .field dd {
   margin: 0;
   font-size: 0.86rem;
-  color: var(--bc-fg);
+  color: var(--foreground);
   line-height: 1.5;
 }
-.field dd.is-missing { color: var(--bc-warn); font-style: italic; }
+.field dd.is-missing { color: var(--muted-foreground); font-style: italic; }
 .detail-src {
   margin: 1rem 0 0;
   font-size: 0.82rem;
-  color: var(--bc-muted);
+  color: var(--muted-foreground);
 }
 
+.detail-src a { text-decoration: underline; text-underline-offset: 0.2em; }
+.detail-src a:hover { color: var(--foreground); }
+
 @media (max-width: 640px) {
-  .bt-controls { position: static; }
   .bt-search { flex-basis: 100%; }
 }
 
-.bt-search { display: block; }
-.badge--ok { background: var(--bc-free-soft); color: var(--bc-free); border-color: transparent; }
-.badge--warn { background: var(--bc-warn-soft); color: var(--bc-warn); border-color: transparent; }
-.tag--disc { background: var(--bc-accent-soft); color: var(--bc-accent); }
-.tag--full { background: var(--bc-gold-soft); color: var(--bc-gold); }
-.bt-segbtns { display: inline-flex; gap: 0.25rem; }
+.badge--ok, .tag--disc { background: var(--secondary); color: var(--secondary-foreground); }
+.badge--warn, .tag--full { background: var(--card); color: var(--muted-foreground); border-color: var(--border); }
+.bt-segbtns { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }

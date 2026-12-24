@@ -6,6 +6,12 @@ describe('brokers.json', () => {
     expect(data.brokers).toHaveLength(30)
     expect(data.count).toBe(30)
   })
+  it('does not label positive fractional delivery charges as free', () => {
+    for (const b of data.brokers) {
+      const amount = /^(?:₹\s*|rs\.?\s*)?(\d+(?:\.\d+)?)(?=$|\s|%|[+,/])/i.exec(b.delivery_brokerage)
+      if (amount && Number(amount[1]) > 0) expect(b.flags.zero_delivery, b.broker).toBe(false)
+    }
+  })
   it('every broker has a source_url and a verified flag', () => {
     for (const b of data.brokers) {
       expect(b.source_url).toMatch(/^https?:\/\//)
