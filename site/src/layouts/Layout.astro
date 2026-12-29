@@ -1,8 +1,8 @@
 ---
 import '~/styles/global.css'
-import Base from '@chirag127/oriz-shell/BaseLayout.astro'
-import Footer from '@chirag127/oriz-shell/Footer.astro'
-import Header from '@chirag127/oriz-shell/Header.astro'
+import Base from '@chirag127/oriz-astro/BaseLayout.astro'
+import Footer from '@chirag127/oriz-astro/Footer.astro'
+import Header from '@chirag127/oriz-astro/Header.astro'
 import PageSidebar from '../components/PageSidebar.astro'
 
 interface Props {
@@ -35,5 +35,5 @@ const more = [
   <Header slot="header" name="Oriz Broker Compare" homeHref="/" section="Brokers" nav={nav} sidebar={sidebar} />
   <PageSidebar slot="sidebar" sidebar={sidebar} />
   <slot />
-  <Footer slot="footer" name="Oriz Broker Compare" blurb="All charges of 30 Indian stock brokers, sourced from their own pricing pages." sectionTitle="Brokers" links={nav} more={more} credit="General information, not investment advice." />
+  <Footer slot="footer" name="Oriz Broker Compare" blurb="All charges of 30 Indian stock brokers, sourced from their own pricing pages." sectionTitle="Brokers" links={nav} more={more} home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }]} legalBase="https://oriz.in" license="MIT" sourceHref="https://github.com/chirag127/oriz-broker-compare" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} credit="General information, not investment advice." />
 </Base>
