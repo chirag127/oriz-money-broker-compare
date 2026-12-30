@@ -6,7 +6,7 @@ import { defineConfig } from 'astro/config'
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://broker-compare.oriz.in',
+  site: 'https://oriz.in',
   output: 'static',
   integrations: [react(), sitemap()],
   vite: {
